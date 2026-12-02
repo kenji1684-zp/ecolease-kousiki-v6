@@ -1839,3 +1839,4 @@ br.sp-br2{display:none}
 .stk-ph:has(img[src$=".webp"]){background:#fff;border-radius:8px}
 .stk-ph img[src$=".webp"]{opacity:1;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
 .stk-ph:has(img[src$=".webp"]) figcaption{background:rgba(29,51,17,.82)}
+@media(min-width:900px){.data-card.full .timeline-mini{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:48px}}
