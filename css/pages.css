@@ -1836,6 +1836,6 @@ br.sp-br2{display:none}
 .stk-tag{font-size:16px;padding:6px 16px}
 .stk-tag b{font-size:20px}
 .stk-ph img[src*="img/stock/"]{opacity:1}
-.stk-ph:has(img[src$=".webp"]){background:transparent;border-radius:0}
-.stk-ph img[src$=".webp"]{opacity:1;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
-.stk-ph:has(img[src$=".webp"]) figcaption{background:rgba(255,255,255,.16)}
+.stk-ph:has(img[src$=".webp"]){background:#fff;border-radius:8px}
+.stk-ph img[src$=".webp"]{opacity:1;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
+.stk-ph:has(img[src$=".webp"]) figcaption{background:rgba(29,51,17,.82)}
