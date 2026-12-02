@@ -1832,3 +1832,6 @@ br.sp-br2{display:none}
 #news .news-link{padding:10px 4px}
 #news .news-link:hover{padding-inline:12px}
 #news .news-more-row,#news .news-foot{margin-top:14px}
+/* 修正指示 2026-12-02 14:36（事業案内「豊富な在庫」）：倉庫・置き場のタグを大きく（13px → 16px、数字 16px → 20px） */
+.stk-tag{font-size:16px;padding:6px 16px}
+.stk-tag b{font-size:20px}
