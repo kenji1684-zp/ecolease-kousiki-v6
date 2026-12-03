@@ -1883,3 +1883,12 @@ br.sp-br2{display:none}
   .rl-steps i+i{margin-left:0}.rl-steps i+i::after{display:none}
   .rl-steps i+i::before{display:inline;margin:0 5px 0 0}
 }
+
+/* 2026-12-03 16:46 TOP：再リースへのボタン（点滅） */
+.ac .rl-blink{margin-top:22px;align-self:flex-start;position:relative;isolation:isolate}
+.ac .rl-blink::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--green);z-index:-1;animation:rlPulse 1.8s ease-out infinite}
+.ac .rl-blink{animation:rlGlow 1.8s ease-in-out infinite}
+@keyframes rlPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.14,1.4)}}
+@keyframes rlGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){.ac .rl-blink,.ac .rl-blink::after{animation:none}}
+@media(max-width:760px){.ac .rl-blink{align-self:stretch;justify-content:center}}
