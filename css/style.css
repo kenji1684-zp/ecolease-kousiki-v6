@@ -1092,3 +1092,9 @@ html[data-theme="b"] .movie-stage{border-radius:20px}
   .movie-badges .mb{font-size:10.5px;padding:4px 9px}
   .movie-pending{font-size:12px;padding:11px 12px}
 }
+
+/* 2026-12-03 MESSAGE：キャラクター */
+html[data-theme] .message .hero-figs .f.f-chara{border:0;box-shadow:none;background:none;border-radius:0;overflow:visible;inset:2% 8% 0 8%;width:auto;height:auto}
+html[data-theme] .message .hero-figs .f.f-chara img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 22px rgba(40,70,10,.28))}
+html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob:not(.blob-2){background:#e6f1d2}
+html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{background:var(--green);opacity:.35}
