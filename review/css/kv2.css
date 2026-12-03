@@ -113,3 +113,9 @@ html.kv2-lock{overflow:hidden}
   .kv2-top .hero-copy h1{font-size:clamp(40px,5vw,72px)!important;line-height:1.28}
   .kv2-top .hero-cta{margin-top:auto}
 }
+/* 2026-12-03 15:49：コピーを左側中央へ */
+@media(min-width:768px){
+  .kv2-top .hero-inner{top:clamp(80px,11vh,110px)}
+  .kv2-top .hero-copy .hero-eyebrow{margin-top:auto}
+  .kv2-top .hero-copy::before{top:22%;height:56%}
+}
