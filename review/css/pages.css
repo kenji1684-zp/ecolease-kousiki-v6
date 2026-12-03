@@ -1851,3 +1851,4 @@ br.sp-br2{display:none}
 /* 2026-12-03 16:17 ワンストップ：見出し下のキャッチ */
 .os-sub{font-family:var(--serif);font-weight:800;font-size:clamp(18px,2vw,24px);letter-spacing:.08em;color:var(--ink);margin-top:clamp(20px,2.2vw,28px);padding-left:clamp(20px,6vw,72px)}
 @media(max-width:900px){.os-sub{padding-left:0}}
+@media(min-width:901px){.os-head:has(.os-sub)+.os-diagram{margin-top:clamp(18px,2vw,26px)}}
