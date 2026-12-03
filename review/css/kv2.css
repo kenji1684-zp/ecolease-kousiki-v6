@@ -105,3 +105,11 @@ html.kv2-lock{overflow:hidden}
 .kv2-top .hero-copy h1{font-size:clamp(32px,3.4vw,52px)!important}
 .kv2-top .hero-copy::before{width:112%;left:-8%}
 .kv2-top .hero-copy{pointer-events:none}.kv2-top .hero-copy a{pointer-events:auto}
+/* 2026-12-03 15:42：コピーを左上へ（参照キャプチャ位置）。CTAは左下に残す */
+@media(min-width:768px){
+  .kv2-top .hero-inner{top:clamp(104px,15vh,140px);bottom:clamp(64px,8vh,96px)}
+  .kv2-top .hero-copy{height:100%;max-width:none;display:flex;flex-direction:column;align-items:flex-start}
+  .kv2-top .hero-copy::before{width:min(760px,70%);height:78%;left:-6%;top:-14%}
+  .kv2-top .hero-copy h1{font-size:clamp(40px,5vw,72px)!important;line-height:1.28}
+  .kv2-top .hero-cta{margin-top:auto}
+}
