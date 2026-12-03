@@ -1846,3 +1846,4 @@ br.sp-br2{display:none}
 #allinone .eyebrow.ac-eb>span{display:block}
 #allinone .eyebrow.ac-eb::before,#allinone .eyebrow.ac-eb::after{width:36px;flex:none}
 #allinone .sec-head .lead.ac-lead{font-size:clamp(16px,1.6vw,19px);line-height:2.1;margin-top:24px;color:var(--ink)}
+#allinone .eyebrow.ac-eb{font-size:clamp(26px,3.4vw,42px);font-weight:800;line-height:1.5;letter-spacing:.1em}
