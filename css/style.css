@@ -1098,3 +1098,7 @@ html[data-theme] .message .hero-figs .f.f-chara{border:0;box-shadow:none;backgro
 html[data-theme] .message .hero-figs .f.f-chara img{object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 22px rgba(40,70,10,.28))}
 html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob:not(.blob-2){background:#e6f1d2}
 html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{background:var(--green);opacity:.35}
+
+/* 2026-12-03 16:00 エコリースとは：アイコンをマスコットに */
+.strength-grid .cell .ic.ic-chara{width:auto;height:84px;margin:14px 0 14px}
+.strength-grid .cell .ic.ic-chara img{height:100%;width:auto;display:block}
