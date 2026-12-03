@@ -1852,3 +1852,34 @@ br.sp-br2{display:none}
 .os-sub{font-family:var(--serif);font-weight:800;font-size:clamp(18px,2vw,24px);letter-spacing:.08em;color:var(--ink);margin-top:clamp(20px,2.2vw,28px);padding-left:clamp(20px,6vw,72px)}
 @media(max-width:900px){.os-sub{padding-left:0}}
 @media(min-width:901px){.os-head:has(.os-sub)+.os-diagram{margin-top:clamp(18px,2vw,26px)}}
+
+/* 2026-12-03 16:37 再リースまでの流れ：案内カード（事業案内・設備リース） */
+.rl-guide{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(18px,2.6vw,36px);margin-top:clamp(36px,4.4vw,56px);padding:clamp(22px,2.6vw,34px) clamp(22px,3vw,44px);background:#fff;border:1px solid #dfe9cc;border-left:6px solid var(--green);border-radius:16px;box-shadow:0 24px 50px -38px rgba(30,60,20,.55);color:var(--ink);text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.rl-guide:hover{transform:translateY(-3px);box-shadow:0 30px 60px -36px rgba(30,60,20,.6)}
+.rl-ic{width:clamp(56px,6vw,76px);aspect-ratio:1;border-radius:50%;background:var(--green-mist);display:grid;place-items:center;color:var(--green-deep)}
+.rl-ic svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rl-guide:hover .rl-ic svg{animation:rlSpin 1.2s var(--ease)}
+@keyframes rlSpin{to{transform:rotate(360deg)}}
+.rl-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rl-lead{font-size:13px;letter-spacing:.08em;color:var(--green-deep);font-weight:700}
+.rl-ttl{font-family:var(--serif);font-weight:800;font-size:clamp(21px,2.3vw,28px);letter-spacing:.06em;line-height:1.35}
+.rl-desc{font-size:14px;color:var(--ink-soft);line-height:1.85}
+.rl-steps{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:6px}
+.rl-steps i{font-style:normal;font-size:12px;letter-spacing:.06em;background:var(--green-mist);color:var(--green-deep);border-radius:999px;padding:4px 12px}
+.rl-steps i+i::before{content:"→";color:var(--green);margin:0 6px 0 -6px;display:none}
+.rl-steps i+i{margin-left:22px;position:relative}
+.rl-steps i+i::after{content:"";position:absolute;left:-17px;top:50%;width:12px;height:1px;background:var(--green)}
+.rl-go{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;background:var(--green-deep);color:#fff;font-weight:700;font-size:14px;letter-spacing:.06em;padding:14px 22px;border-radius:999px;transition:background .3s}
+.rl-guide:hover .rl-go{background:var(--green)}
+@media(max-width:760px){
+  .rl-guide{grid-template-columns:auto 1fr;border-left-width:5px}
+  .rl-go{grid-column:1/-1;justify-content:center}
+  .rl-steps i+i{margin-left:18px}.rl-steps i+i::after{left:-14px;width:10px}
+}
+@media(max-width:760px){
+  .rl-guide{grid-template-columns:1fr;gap:16px}
+  .rl-ic{display:none}
+  .rl-steps{gap:6px}
+  .rl-steps i+i{margin-left:0}.rl-steps i+i::after{display:none}
+  .rl-steps i+i::before{display:inline;margin:0 5px 0 0}
+}
