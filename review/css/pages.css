@@ -1840,3 +1840,9 @@ br.sp-br2{display:none}
 .stk-ph img[src$=".webp"]{opacity:1;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.12))}
 .stk-ph:has(img[src$=".webp"]) figcaption{background:rgba(29,51,17,.82)}
 @media(min-width:900px){.data-card.full .timeline-mini{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:48px}}
+
+/* 2026-12-03 16:05 オールインワン：見出し（旧eyebrow）を日本語2行に、リードを大きく */
+#allinone .eyebrow.ac-eb{font-family:var(--serif);font-weight:700;text-transform:none;letter-spacing:.12em;font-size:clamp(20px,2.3vw,28px);line-height:1.6;color:var(--green-deep);gap:.9em}
+#allinone .eyebrow.ac-eb>span{display:block}
+#allinone .eyebrow.ac-eb::before,#allinone .eyebrow.ac-eb::after{width:36px;flex:none}
+#allinone .sec-head .lead.ac-lead{font-size:clamp(16px,1.6vw,19px);line-height:2.1;margin-top:24px;color:var(--ink)}
