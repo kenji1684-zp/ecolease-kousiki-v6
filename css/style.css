@@ -1102,3 +1102,5 @@ html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{background:var(--g
 /* 2026-12-03 16:00 エコリースとは：アイコンをマスコットに */
 .strength-grid .cell .ic.ic-chara{width:auto;height:84px;margin:14px 0 14px}
 .strength-grid .cell .ic.ic-chara img{height:100%;width:auto;display:block}
+.feat-card .ic.ic-chara{width:auto;height:84px;margin-bottom:14px}
+.feat-card .ic.ic-chara img{height:100%;width:auto;display:block}
