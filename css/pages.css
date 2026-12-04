@@ -1909,3 +1909,8 @@ section .flow.flow-h.fl4m .fl-item h4{font-size:20px;line-height:1.45}
 .sec-head:not(.center) h2.jp.iv-ttl{font-size:clamp(30px,4.4vw,58px);line-height:1.25;letter-spacing:.06em;font-weight:700;margin:0;color:var(--ink);grid-column:1 / -1}
 .sec-head:has(.iv-ttl){column-gap:0}
 .iv-ttl .nw{display:inline-block}
+/* 2026-12-04 16:12 資格取得祝金：ベトナム人特例の補足 */
+.data-card .bn-plus{display:block;text-align:center;font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink);letter-spacing:.04em;margin-top:2px}
+.data-card .bn-plus b{font-family:var(--latin);font-size:28px;font-weight:600;color:var(--green-deep);margin:0 2px;line-height:1}
+.data-card .body:has(.bn-plus){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.data-card .body:has(.bn-plus) .big-num.c{margin-block:6px 0}
