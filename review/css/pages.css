@@ -1892,3 +1892,9 @@ br.sp-br2{display:none}
 @keyframes rlGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
 @media(prefers-reduced-motion:reduce){.ac .rl-blink,.ac .rl-blink::after{animation:none}}
 @media(max-width:760px){.ac .rl-blink{align-self:stretch;justify-content:center}}
+
+/* 2026-12-04 15:35 設備リース「ご利用の流れ」：説明文を削除し、見出しを拡大 */
+.flow.flow-h.fl5 .fl-item h4{font-size:clamp(20px,5.4vw,24px)}
+@media(min-width:601px){.flow.flow-c.fl5 .fl-item h4{font-size:clamp(26px,3vw,38px)}}
+@media(min-width:601px) and (max-width:1099px){section .flow.flow-h.fl5 .fl-item h4{font-size:20px;line-height:1.45}}
+@media(min-width:1100px){section .flow.flow-h.fl5 .fl-item h4{font-size:clamp(20px,1.8vw,22px);line-height:1.5}}
