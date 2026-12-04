@@ -1908,3 +1908,4 @@ section .flow.flow-h.fl4m .fl-item h4{font-size:20px;line-height:1.45}
 /* 2026-12-04 15:46 社員インタビュー：英字「Interview」と説明文を削除し、見出しを「Interview」と同じ大きさ・位置に */
 .sec-head:not(.center) h2.jp.iv-ttl{font-size:clamp(30px,4.4vw,58px);line-height:1.25;letter-spacing:.06em;font-weight:700;margin:0;color:var(--ink);grid-column:1 / -1}
 .sec-head:has(.iv-ttl){column-gap:0}
+.iv-ttl .nw{display:inline-block}
