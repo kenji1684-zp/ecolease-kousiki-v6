@@ -1901,3 +1901,7 @@ br.sp-br2{display:none}
 /* 2026-12-04 15:38 設備レンタル「ご利用の流れ」：説明文を削除し、見出しを拡大 */
 section .flow.flow-h.fl4r .fl-item h4{font-size:20px;line-height:1.45}
 @media(min-width:601px){section .flow.flow-h.fl4r .fl-item h4{font-size:clamp(22px,2.2vw,26px)}}
+/* 2026-12-04 15:41 ビルメンテナンス「ご契約までの流れ」：説明文を削除し、見出しを拡大 */
+section .flow.flow-h.fl4m .fl-item h4{font-size:20px;line-height:1.45}
+@media(min-width:601px){section .flow.flow-h.fl4m .fl-item h4{font-size:clamp(22px,2.2vw,26px)}}
+@media(max-width:899px){section .flow.flow-h.fl4m .fl-item{align-items:center}section .flow.flow-h.fl4m .fl-item h4{margin-bottom:0}}
