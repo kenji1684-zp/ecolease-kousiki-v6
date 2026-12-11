@@ -134,3 +134,6 @@ html.kv2-lock{overflow:hidden}
 .kv2-stage{width:max(100vw,calc(100svh * 1.5));top:auto;bottom:clamp(0px,4.5vh,44px);transform:none}
 @media(max-width:767px){.kv2-view{height:88vw}.kv2-stage{width:156vw;right:-4vw;top:auto;bottom:0;transform:none}}
 .kv2 .kv2-view{background:linear-gradient(#1e8fee,#1e8fee)}
+/* 2026-12-11 16:04：上の空が広すぎるため、イラストを少し大きくして空の上部をカット（下寄せのまま） */
+.kv2-stage{width:max(100vw,calc(100svh * 1.65));bottom:30px}
+@media(max-width:767px){.kv2-view{height:76vw}.kv2-stage{width:156vw;bottom:0}}
