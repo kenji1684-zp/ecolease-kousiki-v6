@@ -98,33 +98,39 @@
      4. 画像のワイプ表示
      --------------------------------------------------------- */
   function wipe() {
-    if (!hasMotion || REDUCE || typeof inView !== 'function') return;
-    /* .movie-stage は v5 側のスクラブ演出に任せる（クリック判定を塞がないため） */
+    /* 2026-12-11 修正：IntersectionObserver（inView）頼みだと、スクロールの仕方によって
+       開かないまま残ることがあったため、スクロール位置で判定する方式に変更。
+       開く演出は CSS の transition（.v4-wipe / .v4-open）で行う。 */
+    if (REDUCE) return;
     var els = document.querySelectorAll('.split-media, .rel-media, .biz-media, .art-fig img');
-    var vh0 = window.innerHeight;
+    var vh0 = window.innerHeight, list = [];
     Array.prototype.forEach.call(els, function (el) {
-      /* 読み込み時点で画面に入っているものは、そのまま見せる
-         （一度隠してから開くと“チカッ”と見えてしまうため） */
+      /* 読み込み時点で画面に入っている（または通り過ぎた）ものは、そのまま見せる */
       if (el.getBoundingClientRect().top < vh0 * .95) return;
       el.classList.add('v4-wipe');
-      el.style.clipPath = 'inset(0 0 100% 0)';
-      inView(el, function () {
-        animate(el, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'] },
-          { duration: 1.05, ease: [.76, 0, .24, 1] });
-      }, { amount: .2 });
+      list.push(el);
     });
-    /* 保険：画面に入っているのに閉じたままの要素があれば開く（10秒間、2秒おき） */
-    var guard = setInterval(function () {
-      var vh = window.innerHeight, open = 0;
-      Array.prototype.forEach.call(document.querySelectorAll('.v4-wipe'), function (el) {
+    if (!list.length) return;
+    var ticking = false;
+    function check() {
+      ticking = false;
+      var vh = window.innerHeight;
+      list = list.filter(function (el) {
         var r = el.getBoundingClientRect();
-        if (r.top < vh * .9 && r.bottom > 0 && /100%|97|9[0-9]%/.test(el.style.clipPath || '')) {
-          el.style.clipPath = 'inset(0 0 0% 0)'; open++;
-        }
+        if (r.top < vh * .88) { el.classList.add('v4-open'); return false; }
+        return true;
       });
-      return open;
-    }, 2000);
-    setTimeout(function () { clearInterval(guard); }, 10000);
+      if (!list.length) {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    /* Lenis などでスクロールイベントが間引かれても取りこぼさないよう、定期的にも確認 */
+    var iv = setInterval(function () { if (!list.length) clearInterval(iv); else check(); }, 400);
+    check();
   }
 
   function boot() {

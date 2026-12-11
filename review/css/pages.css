@@ -1944,3 +1944,7 @@ html.anim .stk-hero.in .stk-hero-in>:nth-child(3){transition-delay:1.2s}
   .stk-hero{padding-bottom:110vw}
   .stk-hero::after{background:linear-gradient(180deg,rgba(14,24,9,.88) 0%,rgba(14,24,9,.82) 55%,rgba(14,24,9,.35) 72%,rgba(14,24,9,.25) 88%,#1d3311 100%)}
 }
+/* 2026-12-11 17:25：画像のワイプ表示（js/v4.js wipe）— スクロール判定＋CSSで開く。表示までの待ちを短く */
+.v4-wipe{clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.76,0,.24,1)}
+.v4-wipe.v4-open{clip-path:inset(0 0 0% 0)}
+@media (prefers-reduced-motion:reduce){.v4-wipe{clip-path:none;transition:none}}
