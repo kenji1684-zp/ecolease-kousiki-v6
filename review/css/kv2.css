@@ -129,3 +129,8 @@ html.kv2-lock{overflow:hidden}
 /* 2026-12-11 15:13：手前のソーラー屋根の建物（ピン）が下の帯に隠れないよう、イラストを少し上へ */
 .kv2-stage{transform:translateY(-55%)}
 @media(max-width:767px){.kv2-stage{transform:translateY(-52%)}}
+/* 2026-12-11 15:46：画角を少し引く（左右の切れを減らす）。上に出る余白は空色で埋め、イラストは下寄せ */
+.kv2{background:#1e8fee}
+.kv2-stage{width:max(100vw,calc(100svh * 1.5));top:auto;bottom:clamp(0px,4.5vh,44px);transform:none}
+@media(max-width:767px){.kv2-view{height:88vw}.kv2-stage{width:156vw;right:-4vw;top:auto;bottom:0;transform:none}}
+.kv2 .kv2-view{background:linear-gradient(#1e8fee,#1e8fee)}
