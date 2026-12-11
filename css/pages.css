@@ -1960,3 +1960,14 @@ html.anim .stk-hero.in .stk-hero-in>:nth-child(3){transition-delay:1.2s}
   .contact-chara .bubble{margin-bottom:46px;font-size:13px;padding:9px 13px}
 }
 @media (prefers-reduced-motion:reduce){.contact-chara img{animation:none}}
+/* 2026-12-11 18:32：サイトガイド（スマホ）虫眼鏡ボタンが隠れる不具合の修正
+   ・入力欄は縮められるように（min-width:0）、文字16pxでiPhoneの自動ズームを防止
+   ・パネル高さを実際に見えている画面（dvh／visualViewport）に合わせ、下のツールバーに隠れないように */
+.chat-input input{min-width:0;width:100%}
+.chat-input button{flex:0 0 44px}
+@media(max-width:520px){
+  .chat-panel{height:calc(100dvh - 16px);bottom:8px;top:auto}
+  .chat-input{padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .chat-input input{font-size:16px;padding:10px 14px}
+  .chat-panel.guide .chat-disc{display:none}
+}

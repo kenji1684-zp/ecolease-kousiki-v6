@@ -278,7 +278,7 @@
       if (loading) return loading;
       loading = new Promise(function (res) {
         if (window.ECO_GUIDE_INDEX) { prep(); return res(IDX); }
-        var s = document.createElement('script'); s.src = 'js/guide-index.js?v=2026121126';
+        var s = document.createElement('script'); s.src = 'js/guide-index.js?v=2026121127';
         s.onload = function () { prep(); res(IDX); }; s.onerror = function () { res(null); };
         document.head.appendChild(s);
       });
@@ -354,6 +354,16 @@
       '<button type="submit" aria-label="探す"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>' +
       '<div class="chat-disc">サイト内の該当ページをご案内します。個別のご相談はお問い合わせへ。</div>';
     document.body.appendChild(panel);
+    /* スマホ：キーボード表示中も入力欄と虫眼鏡ボタンが見える高さに合わせる（2026-12-11） */
+    (function fitPanel() {
+      var vv = window.visualViewport; if (!vv) return;
+      function fit() {
+        if (window.innerWidth > 520) { panel.style.height = ''; panel.style.bottom = ''; return; }
+        panel.style.height = Math.round(vv.height - 16) + 'px';
+        panel.style.bottom = Math.max(8, Math.round(window.innerHeight - vv.height - vv.offsetTop + 8)) + 'px';
+      }
+      vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+    })();
 
     var body = panel.querySelector('#chatBody'), sugg = panel.querySelector('#chatSugg');
     var form = panel.querySelector('#chatForm'), input = panel.querySelector('#chatText');
