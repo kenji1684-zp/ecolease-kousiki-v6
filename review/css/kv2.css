@@ -119,3 +119,10 @@ html.kv2-lock{overflow:hidden}
   .kv2-top .hero-copy .hero-eyebrow{margin-top:auto}
   .kv2-top .hero-copy::before{top:22%;height:56%}
 }
+
+/* ===== 2026-12-11 15:00：背景イラストを「まち全体」（scene-town.jpg・16:9）に差し替え。旧 scene.svg は保管 ===== */
+.kv2-stage{aspect-ratio:16/9;width:max(100vw,calc(100svh * 1.7778));left:auto;right:0;transform:translateY(-50%)} /* 右端（設備ヤード側）を必ず見せ、はみ出しは左（コピー側）で切る */
+.kv2{background:#3d9be0}
+.kv2-m-fig img.crop-warehouse2{object-position:74% 78%;transform:scale(2.4);transform-origin:74% 78%}
+.kv2-m-fig img.crop-office2{object-position:53% 62%;transform:scale(2.6);transform-origin:53% 62%}
+@media(max-width:767px){.kv2-view{height:100vw}.kv2-stage{width:178vw;left:auto;right:-6vw;transform:translateY(-50%)}}
