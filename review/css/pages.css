@@ -2005,3 +2005,9 @@ html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{inset:12% 2% 0 12%
 /* 12/17 16:48 採用「どんなところ？」ポイント見出しを1行に（カード幅に合わせて文字サイズを自動調整） */
 .rc-point{container-type:inline-size}
 .rc-point h3{white-space:nowrap;font-size:clamp(14px,calc(100cqi / 11.6),19px)}
+/* 12/17 18:08 再リースまでの流れ：左の図・右の説明を順番に点滅 */
+@keyframes rlBlink{0%{opacity:.35}30%{opacity:1}55%{opacity:.6}80%,100%{opacity:1}}
+@keyframes rlRing{0%{stroke-width:5}40%{stroke-width:12}100%{stroke-width:5}}
+.rl-blink .rl-ring .node.on circle{animation:rlRing 1.2s ease-out}
+.rl-blink .rl-ring .node.on,.rl-blink .rl-step.on .n{animation:rlBlink 1.2s ease-out}
+@media (prefers-reduced-motion:reduce){.rl-blink .rl-ring .node.on,.rl-blink .rl-ring .node.on circle,.rl-blink .rl-step.on .n{animation:none}}

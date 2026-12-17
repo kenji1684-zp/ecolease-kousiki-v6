@@ -63,10 +63,18 @@
       n.addEventListener('click', function () { on(+n.getAttribute('data-i')); });
     });
     steps.forEach(function (s) { s.addEventListener('mouseenter', function () { on(+s.getAttribute('data-i')); }); });
-    // 自動で順番に光らせる（操作したら止める）
-    var i = 0, auto = setInterval(function () { on(i); i = (i + 1) % steps.length; }, 2200);
-    root.addEventListener('mouseenter', function () { clearInterval(auto); }, { once: true });
-    root.addEventListener('touchstart', function () { clearInterval(auto); }, { once: true, passive: true });
+    // 自動で 撤収→清掃・点検→交換修理→搬入→取付 の順に点滅（左の図・右の説明とも）。
+    // マウスを乗せている間だけ止め、離れたら続きから再開。画面外では止める。
+    var order = steps.map(function (s) { return +s.getAttribute('data-i'); }).sort(function (a, b) { return a - b; });
+    var k = 0, auto = null, hover = false, inView = true;
+    function tick() { var i = order[k]; on(i); root.classList.remove('rl-blink'); void root.offsetWidth; root.classList.add('rl-blink'); k = (k + 1) % order.length; }
+    function play() { if (auto || hover || !inView) return; tick(); auto = setInterval(tick, 1600); }
+    function pause() { clearInterval(auto); auto = null; }
+    root.addEventListener('mouseenter', function () { hover = true; pause(); });
+    root.addEventListener('mouseleave', function () { hover = false; play(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; inView ? play() : pause(); }).observe(root);
+    } else play();
   });
 
   /* 5. SDGs 絞り込み */
