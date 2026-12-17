@@ -1993,3 +1993,12 @@ html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{inset:12% 2% 0 12%
 .stock-sec .stk-tag b{color:var(--ink)}
 .stock-sec .stk-note{color:var(--ink-soft)}
 .stk-ph:has(img[src$=".webp"]){background:radial-gradient(60% 18% at 50% 90%,rgba(40,70,20,.16),transparent 70%),linear-gradient(180deg,#fff 0%,var(--green-mist) 100%)}
+/* 2026-12-17 WordPress：採用情報の課の切り替え（2課以上を募集中のときだけ表示） */
+.rc-dept-bar{background:var(--paper,#fff);padding:clamp(20px,2.6vw,30px) 0 0}
+.rc-dept-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto clamp(6px,1vw,12px)}
+.rc-dept-tabs button{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.06em;padding:12px 26px;border-radius:999px;border:1.5px solid var(--green);color:var(--green-deep);background:#fff;cursor:pointer;transition:.25s}
+.rc-dept-tabs button:hover{background:var(--green-mist)}
+.rc-dept-tabs button.on{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.rc-table + .rc-dept-tabs,.sec-head + .wrap .rc-dept-tabs{margin-bottom:18px}
+.rc-dept[hidden]{display:none!important}
+.rc-hire .rc-now + .rc-now{margin-top:4px}
