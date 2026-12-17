@@ -2002,3 +2002,6 @@ html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{inset:12% 2% 0 12%
 .rc-table + .rc-dept-tabs,.sec-head + .wrap .rc-dept-tabs{margin-bottom:18px}
 .rc-dept[hidden]{display:none!important}
 .rc-hire .rc-now + .rc-now{margin-top:4px}
+/* 12/17 16:48 採用「どんなところ？」ポイント見出しを1行に（カード幅に合わせて文字サイズを自動調整） */
+.rc-point{container-type:inline-size}
+.rc-point h3{white-space:nowrap;font-size:clamp(14px,calc(100cqi / 11.6),19px)}
