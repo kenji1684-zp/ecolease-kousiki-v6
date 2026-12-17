@@ -2011,3 +2011,5 @@ html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{inset:12% 2% 0 12%
 .rl-blink .rl-ring .node.on circle{animation:rlRing 1.2s ease-out}
 .rl-blink .rl-ring .node.on,.rl-blink .rl-step.on .n{animation:rlBlink 1.2s ease-out}
 @media (prefers-reduced-motion:reduce){.rl-blink .rl-ring .node.on,.rl-blink .rl-ring .node.on circle,.rl-blink .rl-step.on .n{animation:none}}
+/* 12/17 18:18 ヘッダー「工事課 募集要項」のリンク先（#rc-req-課） */
+.rc-anchor{scroll-margin-top:90px}
