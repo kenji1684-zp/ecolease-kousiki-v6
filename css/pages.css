@@ -1971,3 +1971,25 @@ html.anim .stk-hero.in .stk-hero-in>:nth-child(3){transition-delay:1.2s}
   .chat-input input{font-size:16px;padding:10px 14px}
   .chat-panel.guide .chat-disc{display:none}
 }
+/* ===== 2026-12-17 14:37 修正指示 ===== */
+/* (1) TOP メッセージ：キャラクター背景の薄緑（blob）の両端が切れないように */
+html[data-theme] .message .msg-figs:has(.f-chara){overflow:visible}
+html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob:not(.blob-2){inset:4% 6% 2% 6%}
+html[data-theme="b"] .message .msg-figs:has(.f-chara) .blob-2{inset:12% 2% 0 12%}
+/* (2) エコリースとは：マスコットを左右にゆっくり揺らす（お問い合わせと同じ動き・少しずつずらす） */
+.strength-grid .cell .ic.ic-chara img{transform-origin:50% 100%;animation:charaSway 3.2s ease-in-out infinite}
+.strength-grid .cell:nth-child(2) .ic.ic-chara img{animation-delay:-.8s}
+.strength-grid .cell:nth-child(3) .ic.ic-chara img{animation-delay:-1.6s}
+.strength-grid .cell:nth-child(4) .ic.ic-chara img{animation-delay:-2.4s}
+@keyframes charaSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.strength-grid .cell .ic.ic-chara img{animation:none}}
+/* (6) 事業案内「豊富な在庫」：拠点リストの背景をTOPお知らせと同じ薄緑に、写真の背景を「各事業について」と同じ薄緑グラデに */
+.stock-sec{background:#f5faea;color:var(--ink)}
+.stock-sec .stk-hero{color:#fff}
+.stock-sec .stk-list{border-top-color:rgba(40,70,20,.14)}
+.stock-sec .stk-site{border-bottom-color:rgba(40,70,20,.14)}
+.stock-sec .stk-site-hd h3{color:var(--green-deep)}
+.stock-sec .stk-tag{background:#fff;border:1px solid rgba(70,120,26,.22);color:var(--green-deep)}
+.stock-sec .stk-tag b{color:var(--ink)}
+.stock-sec .stk-note{color:var(--ink-soft)}
+.stk-ph:has(img[src$=".webp"]){background:radial-gradient(60% 18% at 50% 90%,rgba(40,70,20,.16),transparent 70%),linear-gradient(180deg,#fff 0%,var(--green-mist) 100%)}
